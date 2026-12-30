@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Library Management System</h1>
+    <p>Add, view, update and delete book records</p>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="stat"><span id="totalCount">0</span>Total Books</div>
+      <div class="stat"><span id="availableCount">0</span>Available</div>
+      <div class="stat"><span id="issuedCount">0</span>Issued</div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add a New Book</h2>
+      <form id="bookForm">
+        <input type="hidden" id="bookId">
+        <input type="text" id="title" placeholder="Book title" required>
+        <input type="text" id="author" placeholder="Author" required>
+        <input type="text" id="category" placeholder="Category" required>
+        <input type="number" id="year" placeholder="Publication year" min="1" required>
+        <select id="available">
+          <option value="true">Available</option>
+          <option value="false">Issued</option>
+        </select>
+        <div class="buttons">
+          <button type="submit" id="submitBtn" class="btn primary">Add Book</button>
+          <button type="button" id="cancelBtn" class="btn secondary" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>All Books</h2>
+        <input type="search" id="search" placeholder="Search by title, author or category">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Title</th><th>Author</th><th>Category</th>
+              <th>Year</th><th>Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="bookList"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
